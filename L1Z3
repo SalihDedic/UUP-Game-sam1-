@@ -1,0 +1,40 @@
+#include <stdio.h>
+#include <stdlib.h> // da dodam funkciju abs(x) koja,
+#include <math.h> /* 
+- Da dodam funkciju fabs(x), radi i sa float i sa int varijablama, dok je round(x)
+u math.h i radi samo sa int arijablama.
+
+- Isto tako ovo dodajem radi round(x) funkcije.
+ */
+int main() {
+	
+	int unos, min, sec, hr, dan;
+	double ukMin, decSec, ukHr, decMin, ukDan, decHr;
+	printf("Unesite broj sekundi: ");
+	scanf("%d", &unos);
+
+	unos = abs(unos);
+
+	ukMin = unos / 60.0; // dobio ukupno minuta u "unos" sekundi (decimalni broj)
+	decSec = ukMin - (int)ukMin; // dobio decimalni dio od ukMin
+	sec =  round(decSec * 60); // dobio tacan broj sekundi 
+
+	/* 
+	dodavati cu funckiju round na sec, min i hr radi implicitne konverzije tj implicit casting koja se 
+	desava pri spasavanja decimalne vrijednosti u varijable sec, min i hr koje su int varijable.
+	*/
+	ukHr = (int)ukMin / 60.0; // dobio ukupno sati u "unos" sekundi (decimalni broj)
+	decMin = ukHr - (int)ukHr;
+	min = round(decMin * 60);
+
+	ukDan = (int)ukHr / 24.0;
+	decHr = ukDan - (int)ukDan;
+	hr = round(decHr * 24);
+	
+	dan = ukDan - decHr;
+
+	printf("Pretvoreno: %dd %dh %dm %ds", dan, hr, min, sec);
+	
+	
+	return 0;
+}
