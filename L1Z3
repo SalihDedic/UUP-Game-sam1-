@@ -1,13 +1,39 @@
 #include <stdio.h>
-#include <stdlib.h> // da dodam funkciju abs(x) koja,
+#include <stdlib.h> // da dodam abs(x) koji sam koristio u BOLJEM NACINU 
 #include <math.h> /* 
-- Da dodam funkciju fabs(x), radi i sa float i sa int varijablama, dok je round(x)
-u math.h i radi samo sa int arijablama.
+- Da dodam funkciju fabs(x), radi i sa float i sa int varijablama, dok je abs(x)
+u stdlib.h i radi samo sa int varijablama.
 
 - Isto tako ovo dodajem radi round(x) funkcije.
  */
+
 int main() {
+
+	/* 
+	BOLJI NACIN JE OVAJ DOLE !!!!!!!! MNOGO LJEPSI I LAKSI I IMA VISE SMISLA
 	
+	int unos, sec, min, hr, dan;
+	
+	printf("Unesite broj sekundi: ");
+	scanf("%d", &unos);
+
+	unos = abs(unos);
+
+	sec = unos % 60;
+	unos = unos / 60;
+
+	min = unos % 60;
+	unos = unos / 60;
+	
+	hr = unos % 24;
+	unos = unos / 24;
+
+	dan = unos;
+
+	printf("Pretvoreno: %dd %dh %dm %ds", dan, hr, min, sec);
+	
+	*/
+
 	int unos, min, sec, hr, dan;
 	double ukMin, decSec, ukHr, decMin, ukDan, decHr;
 	printf("Unesite broj sekundi: ");
@@ -34,7 +60,7 @@ int main() {
 	dan = ukDan - decHr;
 
 	printf("Pretvoreno: %dd %dh %dm %ds", dan, hr, min, sec);
-	
-	
+
+
 	return 0;
 }
