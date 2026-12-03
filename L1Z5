@@ -1,0 +1,64 @@
+#include <stdio.h>
+#include <math.h>
+#define EPSILON 0.00001
+
+int main() {
+	// printf("Lekcija 1: Ulaz/izlaz i grananje, Mini kalkulator");
+	double a, b, rez;
+	char n;
+	printf("--- Moj mini kalkulator ---\n"
+			"Sabiranje: +\n"
+			"Oduzimanje: -\n"
+			"Mnozenje: *\n"
+			"Dijeljenje: /\n"
+			"Kvadriranje: #\n"
+			"Korjenovanje: &\n"
+			"Odaberite operaciju: ");
+	
+	scanf("%c", &n);
+
+	if (n == '+' || n == '-' || n == '*' || n == '/') {
+		printf("Unesite prvi broj: ");
+		scanf("%lf", &a);
+		printf("Unesite drugi broj: ");
+		scanf("%lf", &b);
+
+		if (n == '+') {
+			rez = a + b;
+		} else if (n == '-') {
+			rez = a - b;
+		} else if (n == '*') {
+			rez = a * b;
+		} else if (n == '/') {
+			if ( b < EPSILON) {
+				printf("GRESKA: Dijeljenje sa nulom!");
+				return 0;
+			}
+			rez = a / b;
+			
+		}
+
+		printf("Rezultat: %g %c %g = %g", a, n, b, rez);
+	} else if ( n == '#' || n == '&') {
+		printf("Unesite broj: ");
+		scanf("%lf", &a);
+
+		if (n == '&') {
+			if ( a < 0) {
+				printf("GRESKA: Korjenovanje negativnog broja nema smisla!");
+				return 0;
+			}
+			rez = sqrt(a);
+			printf("Rezultat: %g^(1/2) = %g", a, rez);
+		} else if(n == '#') {
+			rez = a*a;
+			printf("Rezultat: %g^2 = %g", a, rez);
+		}
+
+		
+	} else {
+		printf("GRESKA: Nepostojeca operacija!");
+	}
+	
+	return 0;
+}
