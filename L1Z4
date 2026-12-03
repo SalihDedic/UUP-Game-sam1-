@@ -8,7 +8,7 @@ int main() {
 	C: (-11, -6), (15, 16], [6, 9]
 
 
-	znaci A i B inteval : od -3 do 56
+	znaci A i B inteval : od -3 do 56 iskljucujuci -2
 
 	ne smije se nalaziti od -10 do -5, ne smije imati 16, i ne smij imati od 6 do 9
 	*/
@@ -17,7 +17,7 @@ int main() {
 	printf("Unesite cijeli broj: ");
 	scanf("%d", &n);
 
-	if (n > -11 && n < -6 || n == 16 || n >= 6 && n <=6) {
+	if (n > -11 && n < -6 || n >= 15 && n <= 16 || n >= 6 && n <=9 || n == -2) {
 		printf("Ne nalazi");
 	} else if (n > -3 && n < 56) {
 		printf("Nalazi");
