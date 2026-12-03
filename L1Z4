@@ -1,0 +1,27 @@
+#include <stdio.h>
+
+int main() {
+	//printf("Lekcija 1: Ulaz/izlaz i grananje, Intervali");
+
+	/* A: [-3, 11), el: (5, 15), el: (17, 31], el:(19, 33)
+	B: el: (-1, 1], el: [2, 12], [5, 56], el:[9, 10)
+	C: (-11, -6), (15, 16], [6, 9]
+
+
+	znaci A i B inteval : od -3 do 56
+
+	ne smije se nalaziti od -10 do -5, ne smije imati 16, i ne smij imati od 6 do 9
+	*/
+
+	int n;
+	printf("Unesite cijeli broj: ");
+	scanf("%d", &n);
+
+	if (n > -11 && n < -6 || n == 16 || n >= 6 && n <=6) {
+		printf("Ne nalazi");
+	} else if (n > -3 && n < 56) {
+		printf("Nalazi");
+	} 
+	
+	return 0;
+}
