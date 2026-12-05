@@ -1,0 +1,195 @@
+#include <stdio.h>
+
+int main() {
+	#if 0
+	// printf("Lekcija 1: Ulaz/izlaz i grananje, Restoran");
+	/* 
+	1) odlucuju sta ce jesti
+	2) biraju mjesto gdje ce jesti gdje je najmanja cijena (ukupna, tj za svu trojicu)
+	3) ako restoran nije najpovoljnija cijena, vlasnik doda 10% popusta na jedno jelo u restoranu
+	4) onda opet provjeriti je li ukupna cijena za restoran najjeftinija cijena
+		- ako jeste onda treba ispisati cijenu sa popustom
+		- ako je vec najjeftinija, ili ako nije najjeftinija i sa popustom ne treba nista ispisati
+
+	Unesite jelo za Tarika: H
+	Unesite jelo za Bojana: H
+	Unesite jelo za Mirzu: H
+	Najjeftiniji je Fast-food "Trovac" (9.00 KM).
+	Sa popustom bi Restoran bio jeftiniji (8.91 KM)
+	
+	*/
+	
+	// razmisljaj ko sto razmisljaj u pravom zivotu
+	// izaberu hranu 
+	// onda gledas prvo restoran, sumiras cijenu
+	// onda gledas fast food, sumiras ciienu
+	// onda gledas bistro, sumiras cijenu
+	// uporedis 3 sume i odredis najmanju
+
+	
+	float Rpica = 6.80, Rhamb = 3.30, Rcevap = 5,
+		Fpica = 8, Fhamb = 3, Fcevap = 3.9,
+		Bpica = 5.3, Bhamb = 5, Bcevap = 6,
+		Rsuma = 0, Fsuma = 0, Bsuma = 0, 
+		RsumaPopust = 0, // popust od 0.10 ako su sva tri jela ista
+		RsumaDrugiPopust = 0; // ovdje program izabira na koje jelo da stavi popust 
+	
+	char TarikJelo, BojanJelo, MirzaJelo;
+	
+	// izaberu hranu 
+	printf("Unesite jelo za Tarika: ");
+	scanf("%c", &TarikJelo);
+
+	printf("Unesite jelo za Bojana: ");
+	scanf(" %c", &BojanJelo);
+
+	printf("Unesite jelo za Mirzu: ");
+	scanf(" %c", &MirzaJelo);
+
+/* ako je tarik izabrao P doda se cijena pice in each suma,
+ili ako je tarik izabrao H doda se cijena pice in each suma,
+ili ako je tarik izabrao C doda se cijena pice in each suma
+*/
+	if(TarikJelo == 'P') {
+		Rsuma += Rpica; RsumaDrugiPopust += (Rpica * .9);
+		Fsuma += Fpica;
+		Bsuma += Bpica;
+	} else if (TarikJelo == 'H') {
+		Rsuma += Rhamb; RsumaDrugiPopust += Rhamb;
+		Fsuma += Fhamb;
+		Bsuma += Bhamb;
+	} else if (TarikJelo == 'C') {
+		Rsuma += Rcevap; RsumaDrugiPopust += Rcevap;
+		Fsuma += Fcevap;
+		Bsuma += Bcevap;
+	} 
+	
+	/*
+	isti princip ali za mirzu, s tim da sume vise nisu = 0 
+	(kao sto su bile kad smo ih inicijalizirali) radi prethodnog Tarikovog odabira 
+	*/
+	if (MirzaJelo == 'P') {
+		Rsuma += Rpica; RsumaDrugiPopust += (Rpica * .9);
+		Fsuma += Fpica;
+		Bsuma += Bpica;
+	} else if (MirzaJelo == 'H') {
+		Rsuma += Rhamb; RsumaDrugiPopust += Rhamb;
+		Fsuma += Fhamb;
+		Bsuma += Bhamb;
+	} else if (MirzaJelo == 'C') {
+		Rsuma += Rcevap; RsumaDrugiPopust += Rcevap;
+		Fsuma += Fcevap;
+		Bsuma += Bcevap;
+	} 
+	
+	//isti princip ali za bojana
+	if (BojanJelo == 'P') {
+		Rsuma += Rpica; RsumaDrugiPopust += (Rpica * .9);
+		Fsuma += Fpica;
+		Bsuma += Bpica;
+	} else if (BojanJelo == 'H') {
+		Rsuma += Rhamb; RsumaDrugiPopust += Rhamb;
+		Fsuma += Fhamb;
+		Bsuma += Bhamb;
+	} else if (BojanJelo == 'C') {
+		Rsuma += Rcevap; RsumaDrugiPopust += Rcevap;
+		Fsuma += Fcevap;
+		Bsuma += Bcevap;
+	}	
+
+	// popust od 0.10 ako sva trojica izaberu isto jelo
+	if (TarikJelo == 'P' && MirzaJelo == 'P' && BojanJelo == 'P') {
+		RsumaPopust += (Rpica * .9 * 3);
+	} else if (TarikJelo == 'H' && MirzaJelo == 'H' && BojanJelo == 'H') {
+		RsumaPopust += (Rhamb * .9 * 3);
+	} else if  (TarikJelo == 'C' && MirzaJelo == 'C' && BojanJelo == 'C') {
+		RsumaPopust += (Rcevap * .9 * 3);
+	}
+	
+	// poredjenje suma, da se vidi koje je najjeftinije
+	if (Rsuma < Fsuma && Rsuma < Bsuma) {
+		printf("Najjeftiniji je Restoran \"Kod konja i konjusara\" (%.2f KM).", Rsuma);
+	} else if (Fsuma < Rsuma && Fsuma < Bsuma) {
+		printf("Najjeftiniji je Fast-food \"Trovac\" (%.2f KM).", Fsuma);
+		if ((RsumaPopust < Fsuma) && RsumaPopust > 0 ) { // ako nisu izabrali ista tri jela, rSumaPopust
+		// ima nepromjenjenu vrijednost od 0 tkd da smo imali samo prvi uslov, 0 je uvijek manja od bilo kojeg
+		// drugog broja pa ce uvijek biti ISTINSKI TACNO, te sam dodao > 0 u tom slucaju da je RsumaPopust 
+		// zapravo 0 onda se ne bi if petlja dalje vrsila. 
+			printf("\nSa popustom bi Restoran bio jeftiniji (%.2f KM).", RsumaPopust);
+		} else if ((RsumaDrugiPopust < Fsuma) && RsumaDrugiPopust > 0) {
+			printf("\nSa popustom bi Restoran bio jeftiniji (%.2f KM).", RsumaDrugiPopust);
+		}
+	} else {
+		printf("Najjeftiniji je Bistro \"Lorelei\" (%.2f KM).", Bsuma);
+		if ((RsumaPopust < Bsuma) && (RsumaPopust > 0) ) {
+			printf("\nSa popustom bi Restoran bio jeftiniji (%.2f KM).", RsumaPopust);
+		} else if ((RsumaDrugiPopust < Bsuma) && RsumaDrugiPopust > 0) {
+			printf("\nSa popustom bi Restoran bio jeftiniji (%.2f KM).", RsumaDrugiPopust);
+		}
+	} 
+
+#endif
+
+	char tarikJelo, mirzaJelo, bojanJelo;
+	int brPica = 0, brHamb = 0, brCevap = 0;
+	float restPica = 6.80, restHamb = 3.30, restCevap = 5,
+		fastPica = 8, fastHamb = 3, fastCevap = 3.9,
+		bistroPica = 5.3, bistroHamb = 5, bistroCevap = 6, 
+		restSuma = 0, fastSuma = 0, bistroSuma = 0,
+		popustPica = 0, popustHamb = 0, popustCevap = 0, najjeftPopust = 0;
+	
+	printf("Unesite jelo za Tarika: ");
+	scanf("%c", &tarikJelo);
+	
+	if (tarikJelo == 'P') brPica++;
+	else if (tarikJelo == 'H') brHamb++;
+	else if (tarikJelo == 'C') brCevap++;
+
+	printf("Unesite jelo za Bojana: ");
+	scanf(" %c", &bojanJelo);
+	
+	if (bojanJelo == 'P') brPica++;
+	else if (bojanJelo == 'H') brHamb++;
+	else if (bojanJelo == 'C') brCevap++;
+
+	printf("Unesite jelo za Mirzu: ");
+	scanf(" %c", &mirzaJelo);
+	
+	if (mirzaJelo == 'P') brPica++;
+	else if (mirzaJelo == 'H') brHamb++;
+	else if (mirzaJelo == 'C') brCevap++;
+
+	restSuma = brPica * restPica + brHamb * restHamb + brCevap * restCevap;
+	fastSuma = brPica * fastPica + brHamb * fastHamb + brCevap * fastCevap;
+	bistroSuma = brPica * bistroPica + brHamb * bistroHamb + brCevap * bistroCevap;
+
+	popustPica = brPica * restPica * .9 + brHamb * restHamb + brCevap * restCevap;
+	popustHamb = brPica * restPica + brHamb * restHamb * .9 + brCevap * restCevap;
+	popustCevap = brPica * restPica + brHamb * restHamb + brCevap * restCevap * .9;
+	
+	if (popustPica < popustHamb && popustPica < popustCevap) {
+		najjeftPopust = popustPica;
+	} else if (popustHamb < popustPica && popustHamb < popustCevap) {
+		najjeftPopust = popustHamb;
+	} else {
+		najjeftPopust = popustCevap;
+	}
+
+	// printf("\nnajjeft popust: %.2f", najjeftPopust);
+
+	if (restSuma < fastSuma && restSuma < bistroSuma) {
+		printf("Najjeftiniji je Restoran \"Kod konja i konjusara\" (%.2f KM).", restSuma);
+	} else if (fastSuma < restSuma && fastSuma < bistroSuma) {
+		printf("Najjeftiniji je Fast-food \"Trovac\" (%.2f KM).", fastSuma);
+		if ( najjeftPopust < fastSuma) {
+			printf("\nSa popustom bi Restoran bio jeftiniji (%.2f KM).", najjeftPopust);
+		}
+	} else {
+		printf("Najjeftiniji je Bistro \"Lorelei\" (%.2f KM).", bistroSuma);
+		if ( najjeftPopust < bistroSuma) {
+			printf("\nSa popustom bi Restoran bio jeftiniji (%.2f KM).", najjeftPopust);
+		}
+	}
+	
+	return 0;
+}
