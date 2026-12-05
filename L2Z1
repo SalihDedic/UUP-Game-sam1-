@@ -1,0 +1,46 @@
+#include <stdio.h>
+
+int main() {
+	// printf("Lekcija 2: Petlje, Ocjene");
+
+	/*
+	0 - 40 nedovoljan(1)
+	41 - 55 dovoljan(2)
+	56 - 70 dobar(3)
+	71 - 85 vrlodobar(4)
+	86 - 100 odličan(5)
+*/
+
+	int nedovoljanBrojac = 0, dovoljanBrojac = 0, 
+	dobarBrojac = 0, vrlodobarBrojac = 0, odlicanBrojac = 0, prosjekBrojac = 0;
+	double n = 0, prosjek = 0;
+
+	
+	while (n != -1) {
+		n = 0;
+		scanf("%lf", &n);
+		if (n >= 0 && n < 41) {
+			nedovoljanBrojac++;
+			prosjekBrojac++;
+		} else if ( n >= 41 && n < 56) {
+			dovoljanBrojac++;
+			prosjekBrojac++;
+		} else if ( n >= 56 && n < 71) {
+			dobarBrojac++;
+			prosjekBrojac++;
+		} else if ( n >= 71 && n < 86) {
+			vrlodobarBrojac++;
+			prosjekBrojac++;
+		} else if ( n >= 86 && n <= 100) {
+			odlicanBrojac++;
+			prosjekBrojac++;
+		} 
+	}
+
+	prosjek = ( (nedovoljanBrojac * 1) + (dovoljanBrojac * 2) + (dobarBrojac * 3) + (vrlodobarBrojac * 4) + (odlicanBrojac *5)) / (prosjekBrojac * 1.0);
+	printf("Ocjena 1: %d\nOcjena 2: %d\nOcjena 3: %d\nOcjena 4: %d\nOcjena 5: %d",
+	 nedovoljanBrojac, dovoljanBrojac, dobarBrojac, vrlodobarBrojac, odlicanBrojac);
+	printf("\nProsjek razreda je: %.2lf", prosjek );
+	
+	return 0;
+}
