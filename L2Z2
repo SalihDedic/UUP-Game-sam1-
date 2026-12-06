@@ -1,0 +1,41 @@
+#include <stdio.h>
+
+int main() {
+	// printf("Lekcija 2: Petlje, Suma prostih");
+	// zaci korisnik unese int broj
+	// program treba provjeriti svaki broj do tog unesenog broja
+	// provjerava je li broj prost ili nije
+	// Izracuna sumu svakog prostog broja
+
+	int n, i, suma = 0, j, NijeProst = 0;
+	
+	printf("Unesite n: ");
+	scanf("%d", &n);
+	
+	for(i = 2; i <= n; i++) { 
+		// jer prost broj je svaki broj VECI od 1 da je djeljiv
+		// SAMO sam sa sobom i sa 1
+
+		// SAMO da zabiljezim vamo da sam ja GOAT jer sam sam uspjesno skontao kako da napravim 
+		// program koji provjerava je li broj prost ili ne!! good job me
+	
+		NijeProst = 0;
+		
+		for ( j = 2; j < i; j++) { // da saltamo kroz djelitelje j (brojeve izmedju 2 i n)
+			if ( i % j == 0) { // ako je djeljenik "i" djeljiv sa djeliteljem "j" onda je broj prost i breaka u slj iteraciju broja i
+				NijeProst = 1;
+				break;
+			}
+			
+		} 
+		if (NijeProst == 0) {
+			suma += i;
+			printf("%d\n", i);
+		} 
+
+	}
+
+	printf("Suma je: %d", suma);
+	
+	return 0;
+}
