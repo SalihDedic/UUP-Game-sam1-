@@ -13,6 +13,10 @@ L1Z6
 L2Z1
 <img width="1265" height="483" alt="image" src="https://github.com/user-attachments/assets/9ecc03ab-00d7-42d1-9327-8465864cb01a" />
 
+L2Z2
+<img width="1166" height="367" alt="image" src="https://github.com/user-attachments/assets/f3200c40-c937-4a77-a606-9bf33b861fdb" />
+
+
 
 
 
