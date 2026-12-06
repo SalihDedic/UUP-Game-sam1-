@@ -1,0 +1,29 @@
+#include <stdio.h>
+
+int main() {
+	// printf("Lekcija 2: Petlje, Jedinična matrica");
+	
+	int i, j, n, r, k;
+	
+	printf("Unesite n: ");
+	scanf("%d", &n);
+
+	printf("Unesite sirinu ispisa: ");
+	scanf("%d", &r);
+
+	for (i = 0 ; i < n ; i++) {
+		for (j = 0; j < n; j++) {
+			for (k = 0; k < r; k++) {
+				printf(" ");
+			}
+			
+			if (i == j) {
+				printf("1"); //mogao sam i printf("%*d", r, 1); bez "k" petlje
+			} else {
+				printf("0"); //mogao sam i printf("%*d", r, 0); bez "k" petlje
+			}
+		}
+		printf("\n");
+	}
+	return 0;
+}
