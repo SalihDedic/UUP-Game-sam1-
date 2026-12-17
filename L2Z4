@@ -1,0 +1,44 @@
+#include <stdio.h>
+
+int main() {
+	// printf("Lekcija 2: Petlje, Udaljenost puta");
+
+	char poc_tacka, kr_tacka, tacka_a, tacka_b = 0, temp_a, temp_b;
+	int suma = 0, x;
+	printf("Unesite pocetne tacke: ");
+	scanf(" %c %c", &poc_tacka, &kr_tacka); //u scanf mora biti %c za char tipove!!
+	// u printf moze %d za char tipove i ispisati ce dec vrijednosti od charactera
+
+	temp_b = poc_tacka;
+	temp_a = poc_tacka;
+	
+	
+	// ne smije tacka b nikad biti temp a
+		while (temp_b != kr_tacka){
+			printf("Unesite udaljenost(x udaljenost b): ");
+			scanf(" %c %d %c", &tacka_a, &x, &tacka_b);
+
+			if (x < 0 || tacka_a != temp_b || tacka_b == tacka_a || tacka_b == poc_tacka || tacka_b == temp_a) {
+				// 1 uslov) ako je put negativan, ispise gresku
+				// 2 uslov) ako tacka "a" nije jednaka prethodnoj tacki b (temp_b), ispise gresku
+				// 3 uslov) ako su tacka a i b jednaki, ispise gresku
+				// 4 uslov) nikad se ne smijes vratiti pocetnoj tacki, te ako je tacka b jednaka pocetnoj, ispise gresku
+				// 5 uslov) nikad se ne smijes vratiti prethodnu tacku "a", te ako se vrati, ispise gresku
+				printf("Niste unijeli dobar medjuput! Probajte ponovo\n");
+				continue;
+			} else {
+				suma += x;
+				temp_b = tacka_b;
+				temp_a = tacka_a;
+			}
+		}
+		
+
+			
+		
+	printf("Udaljenost izmedju tacaka je %d metara.", suma);
+
+	
+	
+	return 0;
+}
